@@ -20,7 +20,7 @@ PHP avec PDO, MySQL, API JSON, JavaScript, HTML/CSS et Tailwind CSS (chargé via
 Prérequis : serveur PHP avec PDO MySQL activé, MySQL/MariaDB et un serveur web (par exemple WAMP, XAMPP ou Apache).
 
 1. Copier le projet dans le répertoire servi par votre serveur web et créer une base de données MySQL nommée `qcm_db` (encodage `utf8mb4`).
-2. Copier `src/config.example.php` vers `src/config.php`, puis renseigner l’hôte, la base, l’utilisateur et le mot de passe correspondant à votre environnement. Une configuration de démonstration est également fournie dans `src/config.php`.
+2. Copier `src/config.example.php` vers `src/config.php`, puis renseigner l’hôte, la base, l’utilisateur et le mot de passe correspondant à votre environnement.
 3. Depuis le navigateur ou la ligne de commande avec PHP, exécuter dans cet ordre les scripts de migration : `migrate.php`, `migrate_admin.php`, puis `migrate_m2m.php`. **Attention :** `migrate.php` recrée les tables de questions et d’options ; ne pas le lancer sur une base contenant des données à conserver.
 4. Ouvrir `public/quiz.html` pour le quiz ou `public/admin/admin.php` pour l’administration. Selon la configuration du serveur, ajuster les chemins d’accès à la racine du projet.
 5. Le compte d’administration de démonstration créé par `migrate_admin.php` est `admin@exemple.com` avec le mot de passe `exemple123`. Changez immédiatement ces identifiants avant toute utilisation réelle et ne laissez pas les scripts de migration accessibles en production.
