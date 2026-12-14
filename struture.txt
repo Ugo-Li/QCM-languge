@@ -1,0 +1,102 @@
+1. Architecture Globale
+Le projet suit une logique MVC simplifiée (Modèle-Vue-Contrôleur) :
+
+Modèle (Données) : Géré par src/QuestionModel.php et src/DB.php qui centralisent toutes les requêtes SQL.
+
+API (Contrôleurs) : Les fichiers dans api/ reçoivent les requêtes HTTP (souvent en JSON) du frontend et interrogent le modèle.
+
+Vues (Interface) : Les fichiers HTML/PHP publics (quiz.html, toutelesquestions.php) qui contiennent l'interface utilisateur (TailwindCSS).
+
+
+
+2. Analyse détaillée par fichier
+A. Le Cœur du Système (Backend & Data)
+Ces fichiers sont invisibles pour l'utilisateur mais essentiels au fonctionnement.
+
+src/DB.php : Gère la connexion à la base de données via PDO. Utilise le motif Singleton pour éviter d'ouvrir plusieurs connexions simultanément.
+
+src/config.php : Contient les identifiants de connexion (Hôte, Nom de la base, Utilisateur, Mot de passe).
+
+src/QuestionModel.php : C'est le cerveau de l'application. Il contient toutes les fonctions pour :
+
+Récupérer les questions (avec ou sans filtre).
+
+Créer/Modifier/Supprimer des questions et des dossiers.
+
+Gérer la relation complexe "Question <-> Dossiers" (Many-to-Many).
+
+Gérer les transactions SQL pour assurer l'intégrité des données lors de la sauvegarde.
+
+.htaccess : Fichier de sécurité placé dans src/ pour empêcher quiconque d'accéder directement aux fichiers sensibles (comme config.php) depuis le navigateur.
+
+B. API (Communication Frontend-Backend)
+Ces fichiers servent de passerelle pour les requêtes AJAX/Fetch.
+
+api/questions.php : Point d'entrée pour le CRUD (Create, Read, Update, Delete) des questions. Il vérifie si l'utilisateur est admin avant d'autoriser les modifications.
+
+api/tests.php : Gère la création et la suppression des dossiers (catégories de tests).
+
+api/results.php : Reçoit les résultats finaux du quiz envoyés par quiz.html. Il enregistre le score (décimal permis), le temps et l'identifiant utilisateur.
+
+C. Interface Administrateur
+L'espace protégé pour gérer le contenu.
+
+admin.php : Page de connexion. Utilise un hachage password_verify pour sécuriser l'accès.
+
+home.php : Tableau de bord principal. Affiche les dossiers sous forme de cartes colorées et permet d'en créer de nouveaux.
+
+toutelesquestions.php : L'éditeur principal et le plus avancé. Il permet de :
+
+Voir toutes les questions ou filtrer par dossier.
+
+Ouvrir une modale pour créer/éditer une question.
+
+Associer une question à plusieurs dossiers (cases à cocher).
+
+editor.php : Une vue alternative, focalisée sur l'édition d'un seul dossier spécifique.
+
+uploader.php : Gestionnaire de médias. Permet d'envoyer des images/sons sur le serveur, vérifie les types MIME (sécurité) et renomme les fichiers pour éviter les conflits.
+
+results_dashboard.php : Affiche la liste historique de tous les résultats d'examen reçus.
+
+stats.php : Page d'analyse. Affiche des KPI (Moyenne, Meilleurs scores) et un classement des candidats.
+
+D. Interface Client (Candidat)
+quiz.html : L'application client (Single Page Application).
+
+Gère toute la logique du test en JavaScript (Timer, Navigation).
+
+Contient la logique de lecture audio (limite de 2 écoutes).
+
+Envoie les résultats à l'API à la fin.
+
+
+logout.php: Script utilitaire pour détruire la session et déconnecter l'utilisateur (admin ou autre).
+
+E. Installation & Migration
+Scripts à exécuter une seule fois pour installer la base de données.
+
+migrate.php : Installe les tables de base (questions, options, tests) et importe les données depuis question.json. Active les scores décimaux (ex: 2.5 pts).
+
+migrate_m2m.php : Script de mise à jour. Crée la table pivot question_tests pour permettre à une question d'appartenir à plusieurs dossiers simultanément.
+
+question.json : Fichier de données initiales contenant des exemples de questions pour peupler la base au démarrage.
+
+
+
+3. Fonctionnalités Clés du Code
+Relation Many-to-Many : Grâce à la table question_tests (créée dans migrate_m2m.php) et la logique dans QuestionModel.php, une question n'est plus enfermée dans une seule catégorie.
+
+Sécurité :
+
+Vérification de session is_admin sur toutes les pages critiques (ex: toutelesquestions.php).
+
+Protection .htaccess pour les fichiers système.
+
+Upload sécurisé avec vérification du type de fichier et renommage.
+
+Expérience Utilisateur (UX) :
+
+L'interface admin utilise TailwindCSS pour un design moderne et réactif.
+
+Le quiz client gère le rechargement de page (état local) et bloque le retour arrière audio après 2 écoutes.

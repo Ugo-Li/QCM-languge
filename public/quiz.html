@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examen - QCM Langues</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome & Poppins -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Configuration Tailwind personnalisée -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ka: {
+                            blue: '#0f4c81', // Bleu QCM Langues approximatif
+                            dark: '#0a355c',
+                            light: '#f0f4f8',
+                            accent: '#eab308' // Jaune/Doré
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { 
+            background-color: #f0f4f8; 
+            background-image: radial-gradient(#dbeafe 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        
+        /* Animations douces */
+        .fade-in { animation: fadeIn 0.4s ease-out forwards; opacity: 0; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        /* Styles des options de réponse */
+        .option-button {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid #e2e8f0;
+            position: relative;
+            overflow: hidden;
+        }
+        .option-button:hover:not(:disabled) {
+            border-color: #0f4c81;
+            background-color: #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px -1px rgba(15, 76, 129, 0.1);
+        }
+        .option-selected {
+            border-color: #0f4c81 !important;
+            background-color: #f0f9ff !important;
+            border-left-width: 6px !important; /* Marqueur visuel fort */
+            border-left-color: #0f4c81 !important;
+        }
+        
+        /* Barre de progression */
+        .progress-bar-fill { 
+            background: linear-gradient(90deg, #0f4c81 0%, #3b82f6 100%); 
+            transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1); 
+        }
+
+        /* Scrollbar */
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        
+        /* Désactiver la sélection */
+        .no-select { user-select: none; -webkit-user-select: none; }
+
+        /* Effet Glassmorphism */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col text-slate-800 no-select font-sans">
+
+    <!-- EN-TÊTE PREMIUM -->
+    <header class="bg-white/90 backdrop-blur-md shadow-sm border-b border-slate-200 sticky top-0 z-40 h-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-full flex justify-between items-center relative">
+            
+            <!-- Partie Gauche : Logo & Titre -->
+            <div class="flex items-center gap-4">
+                <!-- Logo cliquable (avec sécurité) -->
+                <button onclick="showExitModal()" class="flex items-center group focus:outline-none" title="Retour à l'accueil">
+                    <!-- Placeholder Logo si image absente -->
+                    <img src="../images/logo.png" alt="Logo" class="h-12 object-contain" onerror="this.style.display='none'"> 
+                    <div class="hidden md:flex flex-col items-start ml-3">
+                        <span class="text-sm font-bold text-slate-800 tracking-wide uppercase">QCM Langues</span>
+                        <span class="text-xs text-slate-500 font-medium">Évaluation de Français</span>
+                    </div>
+                </button>
+            </div>
+
+            <!-- TIMER CENTRÉ (Flottant) -->
+            <div id="timer-container" class="hidden absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-slate-800 text-white px-5 py-2 rounded-full shadow-lg flex items-center gap-3 transition-all">
+                <div class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></div>
+                <span id="timer" class="font-mono font-bold text-xl tracking-wider tabular-nums">30:00</span>
+            </div>
+
+            <!-- Partie Droite : Actions -->
+            <div class="flex items-center gap-3">
+                <!-- Badge Sécurité (Desktop) -->
+                <div class="hidden lg:flex items-center bg-blue-50 text-blue-700 px-3 py-1.5 rounded-full text-xs font-semibold border border-blue-100">
+                    <i class="fas fa-shield-alt mr-2"></i> Examen Sécurisé
+                </div>
+
+                <!-- BOUTON RETOUR AU SITE (Demandé) -->
+                <button onclick="showExitModal()" class="flex items-center justify-center px-4 py-2 text-slate-600 hover:text-qcm-blue hover:bg-slate-50 rounded-lg transition-all text-sm font-medium group">
+                    <span class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center mr-2 group-hover:bg-blue-100 group-hover:text-qcm-blue transition-colors">
+                        <i class="fas fa-home"></i>
+                    </span>
+                    <span class="hidden sm:inline">Quitter</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- CONTENU PRINCIPAL -->
+    <main class="flex-grow flex flex-col items-center justify-start pt-8 pb-12 px-4 relative">
+        
+        <!-- Carte Principale -->
+        <div class="w-full max-w-4xl bg-white rounded-2xl shadow-xl overflow-hidden border-t-4 border-qcm-blue relative min-h-[600px] flex flex-col transition-all duration-500">
+            
+            <!-- 1. ÉCRAN D'ACCUEIL -->
+            <div id="welcome-screen" class="flex-grow flex flex-col items-center justify-center p-8 md:p-12 text-center fade-in">
+                <div class="w-24 h-24 bg-blue-50 rounded-full flex items-center justify-center mb-8 animate-pulse">
+                    <i class="fas fa-file-signature text-4xl text-qcm-blue"></i>
+                </div>
+
+                <h1 class="text-3xl md:text-4xl font-bold text-slate-800 mb-4">Test de Français</h1>
+                <p class="text-slate-500 max-w-lg mx-auto text-lg mb-8 leading-relaxed">
+                    Ce test évalue vos compétences en compréhension écrite et orale. Vous disposez de <strong>30 minutes</strong> pour répondre aux questions.
+                </p>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 w-full max-w-lg mb-10">
+                    <div class="p-4 bg-slate-50 rounded-xl border border-slate-100 flex flex-col items-center">
+                        <i class="fas fa-clock text-amber-500 text-xl mb-2"></i>
+                        <span class="font-bold text-slate-700">30 Min</span>
+                        <span class="text-xs text-slate-400">Durée</span>
+                    </div>
+                    <div class="p-4 bg-slate-50 rounded-xl border border-slate-100 flex flex-col items-center">
+                        <i class="fas fa-check-circle text-green-500 text-xl mb-2"></i>
+                        <span class="font-bold text-slate-700">QCM</span>
+                        <span class="text-xs text-slate-400">Format</span>
+                    </div>
+                    <div class="p-4 bg-slate-50 rounded-xl border border-slate-100 flex flex-col items-center">
+                        <i class="fas fa-volume-up text-blue-500 text-xl mb-2"></i>
+                        <span class="font-bold text-slate-700">Audio</span>
+                        <span class="text-xs text-slate-400">Inclus</span>
+                    </div>
+                </div>
+
+                <div id="loading-text" class="text-qcm-blue font-medium animate-pulse">
+                    Chargement de l'examen...
+                </div>
+        
+                <button id="start-btn" class="hidden group relative inline-flex items-center justify-center px-8 py-4 text-lg font-bold text-white transition-all duration-200 bg-qcm-blue rounded-xl hover:bg-qcm-dark shadow-lg shadow-blue-900/20 transform hover:-translate-y-1">
+                    <span>Commencer l'évaluation</span>
+                    <i class="fas fa-arrow-right ml-3 group-hover:translate-x-1 transition-transform"></i>
+                </button>
+            </div>
+
+            <!-- 2. ÉCRAN DE VÉRIFICATION DU SON -->
+            <div id="sound-check-screen" class="hidden flex-grow flex-col items-center justify-center p-10 text-center fade-in bg-slate-50/30">
+                <div class="max-w-md w-full bg-white p-8 rounded-2xl shadow-sm border border-slate-100">
+                    <div class="w-16 h-16 bg-indigo-50 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-headphones text-2xl text-indigo-600"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold text-slate-800 mb-2">Vérification Audio</h2>
+                    <p class="text-slate-500 mb-8 text-sm">Le test contient des questions orales. Vérifiez votre son maintenant.</p>
+
+                    <audio id="test-audio-player" class="hidden" preload="auto"></audio>
+                    
+                    <div class="space-y-3">
+                        <button id="play-test-sound-btn" class="w-full flex items-center justify-center px-6 py-4 bg-white border-2 border-indigo-100 text-indigo-600 rounded-xl hover:bg-indigo-50 hover:border-indigo-300 transition-all font-semibold">
+                            <i class="fas fa-play mr-2"></i> Jouer le son test
+                        </button>
+                        
+                        <div id="sound-check-message" class="h-6 text-sm font-medium transition-colors duration-300"></div>
+
+                        <button id="continue-to-quiz-btn" class="w-full flex items-center justify-center px-6 py-4 bg-slate-200 text-slate-400 rounded-xl font-bold transition-all cursor-not-allowed" disabled>
+                            Lancer l'examen
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. LE QUIZ -->
+            <div id="quiz-content" class="hidden flex-col h-full fade-in">
+                <!-- Top Bar (Progression) -->
+                <div class="px-8 py-6 border-b border-slate-100 bg-white">
+                    <div class="flex justify-between items-end mb-2">
+                        <span id="question-counter" class="text-xs font-bold text-slate-400 uppercase tracking-widest">Question 1</span>
+                        <span id="progress-percent" class="text-lg font-bold text-qcm-blue">0%</span>
+                    </div>
+                    <div class="h-2 w-full bg-slate-100 rounded-full overflow-hidden">
+                        <div id="progress-bar" class="progress-bar-fill h-full w-0 rounded-full"></div>
+                    </div>
+                </div>
+
+                <!-- Zone de la Question -->
+                <div class="flex-grow p-6 md:p-10 overflow-y-auto custom-scrollbar bg-slate-50/50">
+                    <div id="question-card" class="max-w-3xl mx-auto">
+                        <!-- Injecté par JS -->
+                    </div>
+                </div>
+
+                <!-- Footer Navigation -->
+                <div class="p-6 border-t border-slate-100 bg-white flex justify-between items-center z-10">
+                    <div class="hidden sm:flex items-center text-xs text-slate-400 font-medium">
+                        <i class="fas fa-lock mr-2"></i> Session sécurisée
+                    </div>
+                    <div class="flex ml-auto gap-3">
+                        <button id="next-btn" class="bg-qcm-blue hover:bg-qcm-dark text-white font-bold py-3 px-8 rounded-xl shadow-lg hover:shadow-blue-900/20 transition-all flex items-center">
+                            Suivant <i class="fas fa-chevron-right ml-2 text-sm"></i>
+                        </button>
+                        <button id="submit-btn" class="hidden bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-8 rounded-xl shadow-lg transition-all flex items-center">
+                            Terminer l'examen <i class="fas fa-check ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. GATE (EMAIL) -->
+            <div id="email-gate" class="hidden flex-grow flex flex-col items-center justify-center p-8 text-center fade-in bg-slate-50">
+                <div class="max-w-md w-full bg-white p-10 rounded-2xl shadow-xl border border-slate-100">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-flag-checkered text-2xl text-green-600"></i>
+                    </div>
+                    <h2 id="end-title" class="text-2xl font-bold text-slate-800 mb-2">Examen Terminé</h2>
+                    <p class="text-slate-500 mb-8 text-sm">Veuillez vous identifier pour sauvegarder votre score.</p>
+                    
+                    <div class="space-y-5 text-left">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 uppercase tracking-wide mb-1.5 ml-1">Email</label>
+                            <input type="email" id="user-email" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-qcm-blue focus:border-qcm-blue outline-none transition" placeholder="exemple@gmail.com">
+                        </div>
+                        
+                        <div class="relative flex py-1 items-center">
+                            <div class="flex-grow border-t border-slate-200"></div>
+                            <span class="flex-shrink-0 mx-4 text-gray-300 text-xs font-bold">OU CODE ÉTUDIANT</span>
+                            <div class="flex-grow border-t border-slate-200"></div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 uppercase tracking-wide mb-1.5 ml-1">Code</label>
+                            <input type="text" id="user-code" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-qcm-blue focus:border-qcm-blue outline-none transition" placeholder="Ex: FR-123">
+                        </div>
+                        
+                        <p id="gate-error-message" class="text-red-500 text-xs font-bold text-center hidden py-2"></p>
+
+                        <button id="show-results-btn" class="w-full bg-slate-800 hover:bg-slate-900 text-white font-bold py-4 rounded-xl shadow-lg transition duration-200 mt-2">
+                            Voir mon score
+                        </button>
+                        
+                        <p class="text-center text-xs text-slate-400 mt-4">
+                            Support WeChat: <strong class="text-slate-600">francais_KA</strong>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. RÉSULTATS -->
+            <div id="results-summary" class="hidden flex-grow flex flex-col items-center justify-center p-8 text-center fade-in bg-slate-50">
+                <div class="mb-8">
+                    <img src="../images/logo_2.png" alt="Logo" class="h-16 object-contain mx-auto opacity-50 grayscale" onerror="this.style.display='none'">
+                </div>
+
+                <h2 class="text-3xl font-bold text-slate-800 mb-2">Résultats</h2>
+                <p class="text-slate-500 mb-10">Résumé de votre session</p>
+                
+                <div class="grid grid-cols-2 gap-4 w-full max-w-lg mb-10">
+                    <!-- Score -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 flex flex-col items-center">
+                        <span class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Note</span>
+                        <div class="flex items-baseline text-qcm-blue">
+                            <span id="final-score" class="text-5xl font-extrabold tracking-tighter">--</span>
+                            <span class="text-xl font-medium text-slate-400">/ <span id="total-possible">--</span></span>
+                        </div>
+                    </div>
+                    
+                    <!-- Temps -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 flex flex-col items-center">
+                        <span class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Temps</span>
+                        <div class="flex items-center h-full">
+                            <span id="final-time" class="text-3xl font-bold text-slate-700">00:00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="result-submission-status" class="mb-8 min-h-[20px]"></div>
+                
+                <a href="#" class="inline-flex items-center text-slate-500 hover:text-qcm-blue font-medium transition-colors">
+                    <i class="fas fa-arrow-left mr-2"></i> Retour au site principal
+                </a>
+            </div>
+
+        </div>
+        
+        <footer class="mt-8 text-slate-400 text-xs font-medium text-center">
+            &copy; 2025 QCM Langues. Tous droits réservés.
+        </footer>
+    </main>
+
+    <!-- MODALE DE SORTIE -->
+    <div id="exit-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm transition-opacity" onclick="closeExitModal()"></div>
+        <div class="bg-white rounded-2xl shadow-2xl z-50 max-w-sm w-full p-6 transform transition-all scale-100 fade-in text-center">
+            <div class="w-14 h-14 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4 text-amber-500">
+                <i class="fas fa-exclamation text-2xl"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-800 mb-2">Quitter l'examen ?</h3>
+            <p class="text-slate-500 mb-6 text-sm leading-relaxed">
+                Toute progression non sauvegardée sera perdue.
+            </p>
+            <div class="grid grid-cols-2 gap-3">
+                <button onclick="closeExitModal()" class="px-4 py-2.5 bg-slate-100 text-slate-700 font-semibold rounded-lg hover:bg-slate-200 transition">
+                    Annuler
+                </button>
+                <button onclick="confirmExit()" class="px-4 py-2.5 bg-red-600 text-white font-semibold rounded-lg hover:bg-red-700 transition">
+                    Quitter
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- CONFIGURATION ---
+        const API_URL = '../api/questions.php'; 
+        const SUBMIT_API_URL = '../api/results.php'; 
+        const MEDIA_BASE_URL = '../'; 
+        const SOUND_CHECK_URL = MEDIA_BASE_URL + 'audio/test_sound.mp3';
+        const MASTER_CODE = "CODE_EXEMPLE";
+        const QUIZ_DURATION_MINUTES = 30; 
+
+        // --- VARIABLES GLOBALES ---
+        let QUESTIONS = [];
+        let currentQuestionIndex = 0;
+        let userAnswers = {};
+        let audioPlayCounts = {};
+        let globalTimerInterval;
+        let quizTimeLeft = QUIZ_DURATION_MINUTES * 60;
+        let timeSpent = 0;
+
+        // --- DOM CACHE ---
+        const els = {
+            screens: { welcome: document.getElementById('welcome-screen'), sound: document.getElementById('sound-check-screen'), quiz: document.getElementById('quiz-content'), gate: document.getElementById('email-gate'), results: document.getElementById('results-summary') },
+            btns: { start: document.getElementById('start-btn'), playTest: document.getElementById('play-test-sound-btn'), continueQuiz: document.getElementById('continue-to-quiz-btn'), next: document.getElementById('next-btn'), submit: document.getElementById('submit-btn'), showResults: document.getElementById('show-results-btn') },
+            info: { loading: document.getElementById('loading-text'), counter: document.getElementById('question-counter'), timer: document.getElementById('timer'), timerContainer: document.getElementById('timer-container'), progress: document.getElementById('progress-bar'), card: document.getElementById('question-card'), soundMsg: document.getElementById('sound-check-message'), percent: document.getElementById('progress-percent'), endTitle: document.getElementById('end-title') },
+            modals: { exit: document.getElementById('exit-modal') }
+        };
+
+        // --- GESTION DE LA MODALE ---
+        function showExitModal() { els.modals.exit.classList.remove('hidden'); }
+        function closeExitModal() { els.modals.exit.classList.add('hidden'); }
+        function confirmExit() { window.location.href = "#"; }
+
+        // --- AUDIO ---
+        function handleAudioPlay(qId) {
+            const audio = document.getElementById(`audio-player-${qId}`), msg = document.getElementById(`audio-play-count-${qId}`), btn = document.getElementById(`custom-play-btn-${qId}`), icon = btn.querySelector('i');
+            if (!audioPlayCounts[qId]) audioPlayCounts[qId] = 0;
+            if (audioPlayCounts[qId] >= 2) return;
+            audioPlayCounts[qId]++;
+            
+            audio.currentTime = 0; audio.play();
+            btn.disabled = true; 
+            btn.className = "flex items-center justify-center w-16 h-16 rounded-full bg-blue-100 text-blue-600 animate-pulse";
+            btn.innerHTML = '<i class="fas fa-volume-up"></i>';
+            msg.innerHTML = `<span class="text-blue-600 font-medium text-xs">Lecture en cours (${audioPlayCounts[qId]}/2)</span>`;
+
+            audio.onended = () => {
+                if (audioPlayCounts[qId] < 2) {
+                    btn.disabled = false;
+                    btn.className = "flex items-center justify-center w-16 h-16 rounded-full bg-qcm-blue text-white hover:bg-qcm-dark shadow-md transition-all transform hover:scale-105";
+                    btn.innerHTML = '<i class="fas fa-redo"></i>';
+                    msg.textContent = "1 écoute restante";
+                } else {
+                    btn.className = "flex items-center justify-center w-16 h-16 rounded-full bg-slate-200 text-slate-400 cursor-not-allowed";
+                    btn.innerHTML = '<i class="fas fa-ban"></i>';
+                    msg.textContent = "Lecture terminée";
+                }
+            };
+        }
+
+        // --- UTILITAIRES ---
+        function shuffleArray(arr) { for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; } return arr; }
+
+        // --- TIMER ---
+        function startQuizTimer() {
+            updateTimerDisplay();
+            els.info.timerContainer.classList.remove('hidden');
+            globalTimerInterval = setInterval(() => {
+                quizTimeLeft--; timeSpent++; updateTimerDisplay();
+                if (quizTimeLeft <= 0) { clearInterval(globalTimerInterval); finishQuiz(true); }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const m = Math.floor(quizTimeLeft / 60); const s = quizTimeLeft % 60;
+            els.info.timer.textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+            if (quizTimeLeft <= 300) { els.info.timerContainer.classList.add('bg-red-600'); els.info.timerContainer.classList.remove('bg-slate-800'); }
+        }
+
+        // --- GESTION VISUELLE DES OPTIONS (SANS RECHARGEMENT) ---
+        // Cette fonction remplace le re-rendu complet pour éviter de couper l'audio
+        function updateOptionsUI(qId) {
+            const q = QUESTIONS.find(x => x.id === qId);
+            const buttons = document.querySelectorAll(`button[data-opt-id]`);
+            
+            buttons.forEach(btn => {
+                const optId = parseInt(btn.getAttribute('data-opt-id'));
+                let isSel = false;
+                
+                if (q.type === 'QCM_MULTIPLE') {
+                    isSel = userAnswers[qId] && userAnswers[qId].includes(optId);
+                } else {
+                    isSel = userAnswers[qId] === optId;
+                }
+                
+                // Style commun : Activation/Désactivation de la classe selected
+                if (isSel) {
+                    btn.classList.add('option-selected');
+                    btn.classList.remove('bg-white', 'hover:bg-slate-50');
+                } else {
+                    btn.classList.remove('option-selected');
+                    btn.classList.add('bg-white', 'hover:bg-slate-50');
+                }
+
+                // Logique Spécifique (Image vs Texte)
+                if (q.type === 'QCM_IMAGE') {
+                     // Gestion du badge Check pour les images
+                     const checkMark = btn.querySelector('.fa-check');
+                     if (isSel && !checkMark) {
+                         const badge = document.createElement('div');
+                         badge.className = 'absolute top-2 right-2 bg-qcm-blue text-white rounded-full w-6 h-6 flex items-center justify-center shadow-md fade-in';
+                         badge.innerHTML = '<i class="fas fa-check text-xs"></i>';
+                         btn.appendChild(badge);
+                     } else if (!isSel && checkMark) {
+                         // On supprime le parent du check (le rond bleu)
+                         const badge = checkMark.parentElement;
+                         if(badge) badge.remove();
+                     }
+                } else {
+                    // Gestion du Rond (lettre A, B, C...) pour le texte
+                    const circle = btn.querySelector('div:first-child');
+                    if (circle) {
+                        if (isSel) {
+                            // Style sélectionné
+                            circle.className = 'flex-shrink-0 w-8 h-8 rounded-full border-2 flex items-center justify-center mr-4 text-sm font-bold transition-colors border-qcm-blue bg-qcm-blue text-white';
+                        } else {
+                            // Style défaut
+                            circle.className = 'flex-shrink-0 w-8 h-8 rounded-full border-2 flex items-center justify-center mr-4 text-sm font-bold transition-colors border-slate-200 text-slate-400 group-hover:border-qcm-blue group-hover:text-qcm-blue';
+                        }
+                    }
+                }
+            });
+        }
+
+        // --- RENDU QUESTIONS ---
+        function renderQuestion() {
+            if (!QUESTIONS.length) return;
+            const q = QUESTIONS[currentQuestionIndex], total = QUESTIONS.length;
+            
+            // Progress
+            const percent = Math.round(((currentQuestionIndex)/total)*100); 
+            els.info.progress.style.width = `${percent}%`;
+            els.info.percent.textContent = `${Math.round(((currentQuestionIndex+1)/total)*100)}%`;
+            els.info.counter.textContent = `Question ${currentQuestionIndex+1}/${total}`;
+            
+            let mediaHtml = '', url = q.image ? MEDIA_BASE_URL + q.image : null;
+            let typeLabel = "Question standard";
+
+            // Gestion Media
+            if (url) {
+                const isAudio = url.toLowerCase().endsWith('.mp3') || q.type === 'QCM_AUDIO';
+                if (q.type === 'QCM_AUDIO' || isAudio) {
+                    typeLabel = "Compréhension Orale";
+                    const plays = audioPlayCounts[q.id] || 0;
+                    const disabled = plays >= 2;
+                    // Player Audio Custom Minimaliste
+                    mediaHtml = `
+                    <div class="mb-8 p-6 bg-slate-50 rounded-2xl border border-dashed border-slate-300 flex flex-col items-center justify-center">
+                        <audio id="audio-player-${q.id}" src="${url}"></audio>
+                        <div class="flex items-center gap-4">
+                            <button type="button" id="custom-play-btn-${q.id}" onclick="handleAudioPlay(${q.id})" class="flex items-center justify-center w-16 h-16 rounded-full ${disabled ? 'bg-slate-200 text-slate-400 cursor-not-allowed' : 'bg-qcm-blue text-white hover:bg-qcm-dark shadow-lg hover:scale-105 transition-transform'}" ${disabled?'disabled':''}>
+                                <i class="fas ${disabled ? 'fa-ban' : 'fa-play'} text-xl"></i>
+                            </button>
+                            <div class="flex flex-col">
+                                <span class="font-bold text-slate-700">Piste Audio</span>
+                                <span id="audio-play-count-${q.id}" class="text-xs text-slate-500">${disabled?"Maximum atteint":`Écoutes restantes : ${2-plays}`}</span>
+                            </div>
+                        </div>
+                        ${q.secondary_image_url ? `<img src="${MEDIA_BASE_URL + q.secondary_image_url}" class="mt-4 rounded-lg h-32 object-cover shadow-sm">` : ''}
+                    </div>`;
+                } else {
+                    typeLabel = "Observation";
+                    mediaHtml = `<div class="mb-6 flex justify-center"><img src="${url}" class="rounded-lg shadow-md max-h-72 object-contain border border-slate-100"></div>`;
+                }
+            }
+
+            // Gestion Options
+            let optionsHtml = `<div class="${q.type === 'QCM_IMAGE' ? 'grid grid-cols-2 gap-4' : 'flex flex-col space-y-3'}">`;
+            q.options.forEach((opt, idx) => {
+                const letter = String.fromCharCode(65 + idx);
+                const isSel = q.type === 'QCM_MULTIPLE' ? (userAnswers[q.id] && userAnswers[q.id].includes(opt.id)) : (userAnswers[q.id] === opt.id);
+                
+                // Style conditionnel calculé dans updateOptionsUI, mais base ici
+                let activeClass = isSel ? 'option-selected' : 'bg-white hover:bg-slate-50';
+
+                if (q.type === 'QCM_IMAGE') {
+                    optionsHtml += `
+                    <button data-opt-id="${opt.id}" onclick="selectAnswer(${q.id}, ${opt.id})" class="option-button group rounded-xl aspect-square relative ${activeClass}">
+                        <img src="${MEDIA_BASE_URL + opt.text}" class="w-full h-full object-cover">
+                        <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-3 text-white font-bold text-center">
+                            ${letter}
+                        </div>
+                        ${isSel ? '<div class="absolute top-2 right-2 bg-qcm-blue text-white rounded-full w-6 h-6 flex items-center justify-center shadow-md"><i class="fas fa-check text-xs"></i></div>' : ''}
+                    </button>`;
+                } else {
+                    optionsHtml += `
+                    <button data-opt-id="${opt.id}" onclick="selectAnswer(${q.id}, ${opt.id})" class="option-button w-full text-left p-4 rounded-xl flex items-center group ${activeClass}">
+                        <div class="flex-shrink-0 w-8 h-8 rounded-full border-2 flex items-center justify-center mr-4 text-sm font-bold transition-colors ${isSel ? 'border-qcm-blue bg-qcm-blue text-white' : 'border-slate-200 text-slate-400 group-hover:border-qcm-blue group-hover:text-qcm-blue'}">
+                            ${letter}
+                        </div>
+                        <span class="text-slate-700 font-medium group-hover:text-slate-900">${opt.text}</span>
+                    </button>`;
+                }
+            });
+            optionsHtml += '</div>';
+
+            els.info.card.innerHTML = `
+                <div class="animate-fade-in">
+                    <span class="inline-block px-3 py-1 rounded-md bg-blue-50 text-qcm-blue text-xs font-bold uppercase tracking-wide mb-4 border border-blue-100">
+                        ${typeLabel}
+                    </span>
+                    <h3 class="text-xl md:text-2xl font-bold text-slate-800 mb-6 leading-relaxed">${q.question}</h3>
+                    ${mediaHtml}
+                    ${optionsHtml}
+                </div>`;
+            
+            // Buttons logic
+            els.btns.next.classList.toggle('hidden', currentQuestionIndex === total - 1);
+            els.btns.submit.classList.toggle('hidden', currentQuestionIndex !== total - 1);
+        }
+
+        function selectAnswer(qId, oId) {
+            const q = QUESTIONS.find(x => x.id === qId);
+            if (q.type === 'QCM_MULTIPLE') {
+                if (!userAnswers[qId]) userAnswers[qId] = [];
+                const i = userAnswers[qId].indexOf(oId);
+                if (i > -1) userAnswers[qId].splice(i, 1); else userAnswers[qId].push(oId);
+            } else {
+                userAnswers[qId] = oId;
+            }
+            // MODIFICATION ICI : On n'appelle plus renderQuestion(), mais updateOptionsUI()
+            // renderQuestion(); 
+            updateOptionsUI(qId);
+        }
+
+        function navigateNext() { if (currentQuestionIndex < QUESTIONS.length - 1) { currentQuestionIndex++; renderQuestion(); } }
+
+        function finishQuiz(force = false) {
+            clearInterval(globalTimerInterval);
+            els.info.timerContainer.classList.add('hidden');
+
+            let score = 0, total = 0;
+            QUESTIONS.forEach(q => {
+                total += q.points; const ua = userAnswers[q.id], corr = q.options.filter(o => o.isCorrect).map(o => o.id);
+                if (q.type === 'QCM_MULTIPLE') {
+                    const u = (ua || []).sort(), c = corr.sort();
+                    if (u.length === c.length && u.every((v, i) => v === c[i])) score += q.points;
+                } else { if (ua && corr.includes(ua)) score += q.points; }
+            });
+            
+            document.getElementById('final-score').textContent = score;
+            document.getElementById('total-possible').textContent = total;
+            const m = Math.floor(timeSpent / 60), s = timeSpent % 60;
+            document.getElementById('final-time').textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+            
+            els.btns.showResults.dataset.s = score; els.btns.showResults.dataset.t = total; els.btns.showResults.dataset.time = timeSpent;
+            
+            if(force) {
+                els.info.endTitle.innerHTML = '<span class="text-amber-500">Temps Écoulé !</span>';
+            }
+
+            els.screens.quiz.classList.add('hidden'); els.screens.gate.classList.remove('hidden'); els.screens.gate.classList.add('flex');
+        }
+
+        async function submitAndShowFinalResults() {
+            const email = document.getElementById('user-email').value, code = document.getElementById('user-code').value;
+            const ident = email.trim() || code.trim();
+            const btn = els.btns.showResults;
+            
+            if ((!email.includes('@')) && code.trim() !== MASTER_CODE) {
+                document.getElementById('gate-error-message').textContent = "Email valide ou Code requis.";
+                document.getElementById('gate-error-message').classList.remove('hidden');
+                return;
+            }
+            
+            btn.innerHTML = '<i class="fas fa-circle-notch fa-spin mr-2"></i> Envoi...'; btn.disabled = true;
+
+            try {
+                // Simulation API call (Replace with actual fetch if needed)
+                 const res = await fetch(SUBMIT_API_URL, {
+                    method: 'POST', headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ user_identifier: ident, score: parseFloat(btn.dataset.s), total_possible: parseFloat(btn.dataset.t), time_taken_seconds: parseInt(btn.dataset.time) })
+                });
+                if (!res.ok) throw new Error();
+                document.getElementById('result-submission-status').innerHTML = '<span class="text-green-600 font-bold"><i class="fas fa-check-circle mr-2"></i>Résultats sauvegardés avec succès.</span>';
+            } catch (e) {
+                document.getElementById('result-submission-status').innerHTML = '<span class="text-amber-500 text-sm">Note : Sauvegarde locale uniquement (Erreur serveur).</span>';
+            }
+            els.screens.gate.classList.add('hidden'); els.screens.results.classList.remove('hidden'); els.screens.results.classList.add('flex');
+        }
+
+        // Init
+        async function init() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const testId = urlParams.get('test_id');
+            const apiEndpoint = testId ? `${API_URL}?test_id=${testId}` : API_URL;
+
+            try {
+                const r = await fetch(apiEndpoint); 
+                // Fallback si pas d'API pour la démo
+                if (!r.ok) {
+                    console.warn("Mode Démo activé (API non trouvée)");
+                    QUESTIONS = [
+                        {id:1, type:'QCM', question:'Quelle est la capitale de la France?', points:1, options:[{id:1, text:'Lyon', isCorrect:false},{id:2, text:'Paris', isCorrect:true},{id:3, text:'Marseille', isCorrect:false}]},
+                        {id:2, type:'QCM', question:'Conjuguez "Être" au présent (Tu).', points:1, options:[{id:4, text:'Tu est', isCorrect:false},{id:5, text:'Tu es', isCorrect:true}]}
+                    ]; 
+                } else {
+                    const d = await r.json();
+                    QUESTIONS = d.length ? d.map(q => ({...q, options: shuffleArray(q.options)})) : [];
+                }
+
+                if (!QUESTIONS.length) {
+                    els.info.loading.innerHTML = "Aucune question trouvée."; return;
+                }
+                
+                els.info.loading.classList.add('hidden'); 
+                els.btns.start.classList.remove('hidden'); els.btns.start.classList.add('inline-flex');
+            } catch (e) {
+                els.info.loading.innerHTML = "Erreur de chargement.";
+            }
+        }
+
+        els.btns.start.onclick = () => { els.screens.welcome.classList.add('hidden'); els.screens.sound.classList.remove('hidden'); els.screens.sound.classList.add('flex'); };
+        els.btns.playTest.onclick = () => {
+            const a = document.getElementById('test-audio-player'), b = els.btns.playTest, m = els.info.soundMsg, n = els.btns.continueQuiz;
+            if(!a.src) a.src = SOUND_CHECK_URL;
+            b.innerHTML = '<i class="fas fa-spinner fa-spin"></i>'; 
+            a.play().then(() => {
+                m.innerHTML = '<span class="text-green-600 font-bold text-xs"><i class="fas fa-check"></i> Son OK</span>';
+                n.disabled = false; n.classList.remove('bg-slate-200', 'text-slate-400', 'cursor-not-allowed'); n.classList.add('bg-qcm-blue', 'text-white', 'hover:bg-qcm-dark', 'shadow-lg');
+                b.innerHTML = '<i class="fas fa-redo mr-2"></i> Rejouer';
+            }).catch(() => { m.innerHTML = '<span class="text-red-500">Erreur Audio</span>'; });
+        };
+        els.btns.continueQuiz.onclick = () => { 
+            document.getElementById('test-audio-player').pause(); 
+            els.screens.sound.classList.add('hidden'); 
+            els.screens.quiz.classList.remove('hidden'); els.screens.quiz.classList.add('flex'); 
+            startQuizTimer(); renderQuestion(); 
+        };
+        els.btns.next.onclick = navigateNext; 
+        els.btns.submit.onclick = () => finishQuiz(false); 
+        els.btns.showResults.onclick = submitAndShowFinalResults;
+        
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>

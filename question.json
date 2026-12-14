@@ -1,0 +1,392 @@
+[
+    {
+        "id": 1,
+        "level": "A1",
+        "type": "QCM_SIMPLE",
+        "image": "images/Image1.png",
+        "question": "Ce document est…",
+        "points": 2.5,
+        "color": "bg-green-600",
+        "options": [
+            { "text": "Un ticket de caisse", "isCorrect": false },
+            { "text": "Une petite annonce", "isCorrect": false },
+            { "text": "Un programme télé", "isCorrect": true },
+            { "text": "Un courrier d’invitation", "isCorrect": false }
+        ]
+    },
+    {
+        "id": 2,
+        "level": "A1",
+        "type": "QCM_SIMPLE",
+        "image": "images/Image2.png",
+        "question": "On peut lire cette information…",
+        "points": 2.5,
+        "color": "bg-green-600",
+        "options": [
+            { "text": "sur un livre pour enfants", "isCorrect": false },
+            { "text": "sur une porte de magasin", "isCorrect": false },
+            { "text": "sur un produit alimentaire", "isCorrect": true },
+            { "text": "sur une étiquette de vêtement", "isCorrect": false }
+        ]
+    },
+    {
+        "id": 3,
+        "level": "A2",
+        "type": "QCM_SIMPLE",
+        "image": "images/Image3.png",
+        "question": "L’auteur de ce courriel…",
+        "points": 2.5,
+        "color": "bg-yellow-600",
+        "options": [
+            { "text": "critique une décision", "isCorrect": false },
+            { "text": "propose une réunion", "isCorrect": false },
+            { "text": "rassure ses collègues", "isCorrect": true },
+            { "text": "annonce des changements", "isCorrect": false }
+        ]
+    },
+    {
+        "id": 4,
+        "level": "A2",
+        "type": "QCM_SIMPLE",
+        "image": "images/Image4.png",
+        "question": "Ce document annonce…",
+        "points": 2.5,
+        "color": "bg-yellow-600",
+        "options": [
+            { "text": "une performance artistique", "isCorrect": false },
+            { "text": "un changement de politique", "isCorrect": false },
+            { "text": "un bilan sur l’environnement", "isCorrect": false },
+            { "text": "une action de communication", "isCorrect": true }
+        ]
+    },
+    {
+        "id": 5,
+        "level": "B1",
+        "type": "QCM_SIMPLE",
+        "image": "images/image5.png",
+        "question": "Quel reportage parle d’un projet avec des enfants ?",
+        "points": 5,
+        "color": "bg-red-600",
+        "options": [
+            { "text": "Reportage 1", "isCorrect": false },
+            { "text": "Reportage 2", "isCorrect": false },
+            { "text": "Reportage 3", "isCorrect": false },
+            { "text": "Reportage 4", "isCorrect": true }
+        ]
+    },
+    {
+        "id": 6,
+        "level": "B1",
+        "type": "QCM_SIMPLE",
+        "image": "images/Image6.png",
+        "question": "Quel parcours correspond à une reconversion professionnelle ?",
+        "points": 5,
+        "color": "bg-red-600",
+        "options": [
+            { "text": "Parcours professionnel 1", "isCorrect": true },
+            { "text": "Parcours professionnel 2", "isCorrect": false },
+            { "text": "Parcours professionnel 3", "isCorrect": false },
+            { "text": "Parcours professionnel 4", "isCorrect": false }
+        ]
+    },
+    {
+        "id": 7,
+        "level": "B2",
+        "type": "QCM_SIMPLE",
+        "image": "images/Image7.png",
+        "question": "Selon ce document…",
+        "points": 5,
+        "color": "bg-purple-600",
+        "options": [
+            { "text": "certains programmes sont réservés aux étrangers.", "isCorrect": false },
+            { "text": "l’expérience professionnelle est toujours nécessaire.", "isCorrect": false },
+            { "text": "les critères de sélection varient selon les programmes.", "isCorrect": true },
+            { "text": "les professionnels de la santé sont dispensés des formalités.", "isCorrect": false }
+        ]
+    },
+    {
+        "id": 8,
+        "level": "B2",
+        "type": "QCM_SIMPLE",
+        "image": "images/Image7.png",
+        "question": "Ce document précise…",
+        "points": 5,
+        "color": "bg-purple-600",
+        "options": [
+            { "text": "que les candidatures doivent être rédigées en français.", "isCorrect": false },
+            { "text": "que la maîtrise de la langue française est un prérequis.", "isCorrect": true },
+            { "text": "que les étudiants étrangers ne peuvent travailler au Québec.", "isCorrect": false },
+            { "text": "que l’université propose des bourses pour étudier à l’étranger.", "isCorrect": false }
+        ]
+    },
+    {
+        "id": 9,
+        "level": "A1",
+        "type": "QCM_IMAGE",
+        "audio": "audio/Conversation 1.mp3",
+        "question": "Exercice 1 : De quelle image parle-t-on ?",
+        "points": 2.5,
+        "color": "bg-green-600",
+        "options": [
+            { "text": "images/pot_de_fleur.png", "isCorrect": false },
+            { "text": "images/manuel.png", "isCorrect": false },
+            { "text": "images/collier.png", "isCorrect": false },
+            { "text": "images/chaise.png", "isCorrect": true }
+        ]
+    },
+    {
+        "id": 10,
+        "level": "A1",
+        "type": "QCM_IMAGE",
+        "audio": "audio/Conversation 3.mp3",
+        "question": "Exercice 2 : Quelle image correspond à la conversation ?",
+        "points": 2.5,
+        "color": "bg-green-600",
+        "options": [
+            { "text": "images/concert.png", "isCorrect": false },
+            { "text": "images/musée.png", "isCorrect": false },
+            { "text": "images/football.png", "isCorrect": false },
+            { "text": "images/cinéma.png", "isCorrect": true }
+        ]
+    },
+    {
+        "id": 11,
+        "level": "A2",
+        "type": "QCM_AUDIO",
+        "audio": "audio/Annonce 1.mp3",
+        "question": "Annonce 1 : Ce message s’adresse…",
+        "points": 2.5,
+        "color": "bg-yellow-600",
+        "options": [
+            { "text": "aux enfants", "isCorrect": false },
+            { "text": "aux parents", "isCorrect": false },
+            { "text": "aux gardiens", "isCorrect": false },
+            { "text": "à tout le monde", "isCorrect": true }
+        ]
+    },
+    {
+        "id": 12,
+        "level": "A2",
+        "type": "QCM_AUDIO",
+        "audio": "audio/Annonce 2.mp3",
+        "question": "Annonce 2 : Dans ce message, on demande…",
+        "points": 2.5,
+        "color": "bg-yellow-600",
+        "options": [
+            { "text": "de surveiller ses affaires", "isCorrect": false },
+            { "text": "de respecter le règlement", "isCorrect": true },
+            { "text": "d’attendre avant de sortir", "isCorrect": false },
+            { "text": "de faire attention au matériel", "isCorrect": false }
+        ]
+    },
+    {
+        "id": 13,
+        "level": "B1",
+        "type": "QCM_AUDIO",
+        "audio": "audio/Chronique 1.mp3",
+        "question": "Chronique 1 : Cette chronique présente une association…",
+        "points": 5,
+        "color": "bg-red-600",
+        "options": [
+            { "text": "qui donne à qui veut des appareils hors d’usage", "isCorrect": false },
+            { "text": "qui compense la pollution causée par les importations", "isCorrect": true },
+            { "text": "qui cherche à modifier les habitudes de consommation", "isCorrect": false },
+            { "text": "qui s’inspire des pratiques des habitants des campagnes", "isCorrect": false }
+        ]
+    },
+    {
+        "id": 14,
+        "level": "B1",
+        "type": "QCM_AUDIO",
+        "audio": "audio/Chronique 2.mp3",
+        "question": "Chronique 2 : Selon cette chronique, la marche à pied…",
+        "points": 5,
+        "color": "bg-red-600",
+        "options": [
+            { "text": "s’impose comme un acte citoyen", "isCorrect": false },
+            { "text": "permet d’innombrables rencontres", "isCorrect": false },
+            { "text": "a longtemps été prescrite par les médecins", "isCorrect": true },
+            { "text": "a inspiré les plus grands artistes", "isCorrect": false }
+        ]
+    },
+    {
+        "id": 15,
+        "level": "B2",
+        "type": "QCM_AUDIO",
+        "audio": "audio/Interview 1.mp3",
+        "question": "Interview : La personne invitée insiste…",
+        "points": 5,
+        "color": "bg-purple-600",
+        "options": [
+            { "text": "sur le manque de personnel qualifié", "isCorrect": true },
+            { "text": "sur le manque de moyens de la mairie", "isCorrect": false },
+            { "text": "sur la difficulté à localiser les sans-abri", "isCorrect": false },
+            { "text": "sur les conditions exceptionnelles de cet hiver", "isCorrect": false }
+        ]
+    },
+    {
+        "id": 16,
+        "level": "B2",
+        "type": "QCM_AUDIO",
+        "audio": "audio/Interview 1.mp3",
+        "question": "Interview : Sa stratégie vise…",
+        "points": 5,
+        "color": "bg-purple-600",
+        "options": [
+            { "text": "à activer un plan social d’urgence", "isCorrect": true },
+            { "text": "à recruter davantage de bénévoles", "isCorrect": false },
+            { "text": "à mettre en place des solutions pérennes", "isCorrect": false },
+            { "text": "à obtenir une aide de l’Etat fédéral canadien", "isCorrect": false }
+        ]
+    },
+    {
+        "id": 17,
+        "level": "A1",
+        "type": "QCM_SIMPLE",
+        "image": null,
+        "question": "Complétez : Prénom : Louise. Nom …… : DIALLO.",
+        "points": 2.5,
+        "color": "bg-green-600",
+        "options": [
+            { "text": "de pays", "isCorrect": false },
+            { "text": "d’identité", "isCorrect": false },
+            { "text": "de famille", "isCorrect": true },
+            { "text": "de personne", "isCorrect": false }
+        ]
+    },
+    {
+        "id": 18,
+        "level": "A2",
+        "type": "QCM_SIMPLE",
+        "image": null,
+        "question": "Le Vanuatu compte 260 000 …...",
+        "points": 2.5,
+        "color": "bg-yellow-600",
+        "options": [
+            { "text": "gens", "isCorrect": false },
+            { "text": "peuples", "isCorrect": false },
+            { "text": "habitants", "isCorrect": true },
+            { "text": "populations", "isCorrect": false }
+        ]
+    },
+    {
+        "id": 19,
+        "level": "A2",
+        "type": "QCM_SIMPLE",
+        "image": null,
+        "question": "La ville de Mons est …… à 56 km au Sud-Ouest de Bruxelles.",
+        "points": 2.5,
+        "color": "bg-yellow-600",
+        "options": [
+            { "text": "localisé", "isCorrect": false },
+            { "text": "localisés", "isCorrect": false },
+            { "text": "localiser", "isCorrect": false },
+            { "text": "localisée", "isCorrect": true }
+        ]
+    },
+    {
+        "id": 20,
+        "level": "A2",
+        "type": "QCM_SIMPLE",
+        "image": null,
+        "question": "Anita est en réunion. Pourrais-tu …… demander de m’appeler ?",
+        "points": 2.5,
+        "color": "bg-yellow-600",
+        "options": [
+            { "text": "la", "isCorrect": false },
+            { "text": "lui", "isCorrect": true },
+            { "text": "elle", "isCorrect": false },
+            { "text": "leur", "isCorrect": false }
+        ]
+    },
+    {
+        "id": 21,
+        "level": "B1",
+        "type": "QCM_SIMPLE",
+        "image": null,
+        "question": "Je vous laisse réfléchir, on en reparle …… vous aurez pris votre décision.",
+        "points": 5,
+        "color": "bg-red-600",
+        "options": [
+            { "text": "si", "isCorrect": false },
+            { "text": "dans", "isCorrect": false },
+            { "text": "quand", "isCorrect": true },
+            { "text": "comme", "isCorrect": false }
+        ]
+    },
+    {
+        "id": 22,
+        "level": "B1",
+        "type": "QCM_SIMPLE",
+        "image": null,
+        "question": "Vancouver est toujours dans le palmarès des villes …… il fait bon vivre.",
+        "points": 5,
+        "color": "bg-red-600",
+        "options": [
+            { "text": "en", "isCorrect": false },
+            { "text": "où", "isCorrect": true },
+            { "text": "qu’", "isCorrect": false },
+            { "text": "dont", "isCorrect": false }
+        ]
+    },
+    {
+        "id": 23,
+        "level": "B1",
+        "type": "QCM_SIMPLE",
+        "image": null,
+        "question": "Votre demande de prise en charge médicale …… à la ville de Dakar.",
+        "points": 5,
+        "color": "bg-red-600",
+        "options": [
+            { "text": "a transmis", "isCorrect": false },
+            { "text": "a transmise", "isCorrect": false },
+            { "text": "a été transmise", "isCorrect": true },
+            { "text": "étant transmise", "isCorrect": false }
+        ]
+    },
+    {
+        "id": 24,
+        "level": "B2",
+        "type": "QCM_SIMPLE",
+        "image": null,
+        "question": "Sans ce reportage, je n’…… jamais imaginé qu’on fait du vin au Québec.",
+        "points": 5,
+        "color": "bg-purple-600",
+        "options": [
+            { "text": "ai", "isCorrect": false },
+            { "text": "avais", "isCorrect": false },
+            { "text": "aurai", "isCorrect": false },
+            { "text": "aurais", "isCorrect": true }
+        ]
+    },
+    {
+        "id": 25,
+        "level": "B2",
+        "type": "QCM_SIMPLE",
+        "image": null,
+        "question": "Une étude révèle... (1) céder à la déprime...",
+        "points": 5,
+        "color": "bg-purple-600",
+        "options": [
+            { "text": "Plutôt que", "isCorrect": true },
+            { "text": "Histoire de", "isCorrect": false },
+            { "text": "Sans doute que", "isCorrect": false },
+            { "text": "Au contraire de", "isCorrect": false }
+        ]
+    },
+    {
+        "id": 26,
+        "level": "B2",
+        "type": "QCM_SIMPLE",
+        "image": null,
+        "question": "Parler de retard des francophones, ............ (2), est une erreur.",
+        "points": 5,
+        "color": "bg-purple-600",
+        "options": [
+            { "text": "à cette fin", "isCorrect": false },
+            { "text": "au préalable", "isCorrect": false },
+            { "text": "pour le moment", "isCorrect": false },
+            { "text": "dans ces conditions", "isCorrect": true }
+        ]
+    }
+]

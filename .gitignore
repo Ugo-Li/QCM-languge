@@ -1,0 +1,10 @@
+# Configuration locale (src/config.php est livré avec des valeurs de démonstration)
+src/config.php
+
+# Fichiers média envoyés depuis l’interface ; conserver les dossiers
+images/*
+!images/.gitkeep
+audio/*
+!audio/.gitkeep
+videos/*
+!videos/.gitkeep
